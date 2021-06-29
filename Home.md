@@ -16,6 +16,6 @@ This might sound like a bad workaround, however, there was no other way. When us
 
 The only way that I have found was to add a `URLSessionProtocol` protocol and implement in both `URLSession` and `MockURLSession` a function `data(with:)` which was used in `APIClient`. We could also create a new class that will inherit from `URLSession` and implement this function, but in this case, IMHO it's the same as we will use just an extension.
 
-I'm not super happy of this solution, but AFAIK there's no other way to make synchronous tests with `URLSession` when using Combine.
+I'm not super happy with this solution, but AFAIK there's no other way to make synchronous tests with `URLSession` when using Combine.
 
-
+As an example please check [DefaultAPIClient](https://github.com/Piotr-Sekara-Intent/CombineSpike/blob/main/CombineSpike/API/DefaultAPIClient.swift) and its tests in [DefaultAPIClientSpecs](https://github.com/Piotr-Sekara-Intent/CombineSpike/blob/main/CombineSpikeTests/Specs/API/DefaultAPIClientSpecs.swift).
